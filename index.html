@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Mortgage repayment calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- header moved into grid so it occupies the left column only -->
+
+      <main class="grid">
+        <div class="left-column">
+          <div class="panel panel-left">
+            <div class="form-wrapper">
+              <header class="grid-header">
+                <h1>Mortgage Calculator</h1>
+                <button type="reset" form="mortgage-form" class="btn-secondary">
+                  Clear all
+                </button>
+              </header>
+              <form id="mortgage-form" novalidate>
+                <div class="field">
+                  <label for="mortgage-amount">Mortgage amount</label>
+                  <div class="input-group input-prefix">
+                    <span class="input-prefix-text">£</span>
+                    <input
+                      type="number"
+                      inputmode="numeric"
+                      id="mortgage-amount"
+                      name="mortgage-amount"
+                      min="0"
+                      step="0.01"
+                      placeholder="e.g. 250000"
+                      required
+                    />
+                  </div>
+                  <div class="error" id="amount-error" aria-live="polite"></div>
+                </div>
+
+                <div class="row row-2">
+                  <div class="field">
+                    <label for="mortgage-term">Mortgage term</label>
+                    <div class="input-group input-suffix">
+                      <input
+                        type="number"
+                        id="mortgage-term"
+                        name="mortgage-term"
+                        min="1"
+                        max="50"
+                        step="1"
+                        placeholder="25"
+                        required
+                      />
+                      <span class="input-suffix-text">years</span>
+                    </div>
+                    <div class="error" id="term-error" aria-live="polite"></div>
+                  </div>
+
+                  <div class="field">
+                    <label for="interest-rate">Interest rate</label>
+                    <div class="input-group input-suffix">
+                      <input
+                        type="number"
+                        id="interest-rate"
+                        name="interest-rate"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        placeholder="3.5"
+                        required
+                      />
+                      <span class="input-suffix-text">%</span>
+                    </div>
+                    <div class="error" id="rate-error" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend>Mortgage type</legend>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input
+                        type="radio"
+                        name="mortgage-type"
+                        value="repayment"
+                        checked
+                      />
+                      <span class="radio-label-text">Repayment</span>
+                    </label>
+                    <label class="radio-option">
+                      <input
+                        type="radio"
+                        name="mortgage-type"
+                        value="interest-only"
+                      />
+                      <span class="radio-label-text">Interest Only</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn-primary">
+                    Calculate repayments
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <aside class="panel panel-right">
+          <section class="results" aria-live="polite" id="results">
+            <h2 class="results-title">Your results</h2>
+            <p id="results-empty">
+              Complete the form and click “calculate repayments” to see your
+              monthly repayments.
+            </p>
+            <div id="results-card" class="results-card" hidden>
+              <div class="result-item">
+                <p class="label">Your monthly repayments</p>
+                <p id="monthly" class="value">—</p>
+              </div>
+              <div class="result-item">
+                <p class="label">Total you'll repay over the term</p>
+                <p id="total" class="value">—</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

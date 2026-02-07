@@ -1,0 +1,483 @@
+:root {
+  /* Color palette (from style-guide.md) */
+  --lime: hsl(61, 70%, 52%);
+  --red: hsl(4, 69%, 50%);
+  --white: hsl(0, 0%, 100%);
+  --slate-100: hsl(202, 86%, 94%);
+  --slate-300: hsl(203, 41%, 72%);
+  --slate-500: hsl(200, 26%, 54%);
+  --slate-700: hsl(200, 24%, 40%);
+  --slate-900: hsl(202, 55%, 16%);
+
+  /* Layout tokens */
+  --radius: 8px;
+  --gap: 1.25rem;
+  --cta: var(--lime);
+}
+
+/* Reset / base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family:
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  color: var(--slate-900);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--slate-100);
+}
+
+/* Page container */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--white);
+  border-radius: calc(var(--radius) * 1.25);
+  box-shadow: 0 20px 50px rgba(16, 24, 40, 0.06);
+  /* remove vertical padding so aside can touch top/bottom of container */
+  padding: 0;
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+}
+
+/* Form layout */
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Wrapper around the form to provide consistent inner padding */
+.form-wrapper {
+  padding: 1.5rem;
+}
+
+/* Layout: left form, right results */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Header inside the grid: occupy only the left column and match spacing */
+.grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 20px 0;
+}
+.grid-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.panel {
+  padding: 0.5rem;
+}
+
+.panel-right {
+  order: 2;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--slate-700);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+input[type="number"],
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--slate-100);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1rem;
+}
+
+/* Input groups for prefix/suffix inside input area */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-prefix .input-prefix-text,
+.input-suffix .input-suffix-text {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 0.7rem;
+  background: rgba(16, 24, 40, 0.04);
+  color: var(--slate-700);
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.input-prefix .input-prefix-text {
+  left: 0.5rem;
+}
+.input-suffix .input-suffix-text {
+  right: 0.5rem;
+}
+.input-group input[type="number"],
+.input-group input[type="text"] {
+  padding-left: 3.6rem;
+  padding-right: 3.6rem;
+}
+
+/* Row with two fields side-by-side */
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* On small screens stack fields */
+@media (max-width: 599px) {
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tweak result card spacing and typography to match desktop preview */
+.results-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.result-item {
+  width: 100%;
+}
+.result-item .label {
+  margin: 0 0 0.25rem;
+}
+.result-item .value {
+  margin: 0;
+}
+
+/* Desktop: make monthly value very prominent */
+@media (min-width: 900px) {
+  .panel-right {
+    padding: 2rem;
+  }
+  .panel-right .value {
+    font-size: 3.2rem;
+    line-height: 1;
+  }
+  .result-item .label {
+    font-size: 0.95rem;
+  }
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.radio-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.radio-option {
+  display: block;
+}
+.radio-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.radio-label-text {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  background: rgba(172, 247, 69, 0.02);
+  color: var(--slate-700);
+  font-weight: 700;
+}
+.radio-option input:checked + .radio-label-text {
+  border-color: var(--cta);
+  background: linear-gradient(180deg, var(--slate-900), var(--slate-700));
+  color: var(--white);
+}
+.radio-option input:focus-visible + .radio-label-text {
+  outline: 3px solid color-mix(in srgb, var(--lime) 30%, var(--white));
+  outline-offset: 2px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+button {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+button {
+  height: 44px;
+}
+
+.btn-primary {
+  background: var(--cta);
+  color: var(--white);
+  border: 0;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(16, 24, 40, 0.06);
+  color: var(--slate-700);
+}
+
+button:focus {
+  outline: 3px solid color-mix(in srgb, var(--lime) 25%, var(--white));
+  outline-offset: 2px;
+}
+
+/* Hover and focus-visible improvements for accessibility */
+button:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+.btn-secondary:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.radio-group input:focus-visible {
+  outline: 2px dashed var(--lime);
+  outline-offset: 3px;
+}
+
+/* Clear error state styling */
+.error {
+  color: var(--red);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+.input-error {
+  border-color: var(--red);
+}
+
+/* Results */
+.results {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: transparent;
+}
+
+/* Results panel (desktop style to match preview) */
+.results-title {
+  display: none;
+}
+.results-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.result-item .label {
+  color: var(--slate-500);
+  font-size: 0.95rem;
+}
+.result-item .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+/* Right panel softer visual style */
+.panel-right {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 41, 58, 0.95),
+    rgba(28, 33, 47, 0.95)
+  );
+  color: var(--white);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem;
+}
+.panel-right .results {
+  background: transparent;
+}
+.panel-right .label {
+  color: rgba(255, 255, 255, 0.85);
+}
+.panel-right .value {
+  color: var(--cta);
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  margin-top: 1rem;
+}
+/* 
+/* Responsive adjustments (simple) 
+@media (min-width: 900px) {
+  .grid {
+    /* switch to horizontal layout on desktop so left column and aside sit side-by-side 
+    flex-direction: row;
+    align-items: stretch;
+    gap: 32px;
+    flex-wrap: nowrap;
+  }
+  .left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-right: 24px;
+    align-self: stretch;
+    min-height: 100%;
+    flex: 1 1 0;
+    min-width: 0; allow left column to shrink so aside can sit to the right 
+  }
+
+  .left-column .panel-left {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  /* make aside occupy the right column and span the left column height 
+  .panel-right {
+    flex: 0 0 420px;
+    width: 420px;
+    padding-left: 24px;
+    align-self: stretch;
+    margin-right: 0;
+  }
+
+   ensure panels don't force full-width on children 
+  .panel {
+    min-width: 0;
+  }
+  form {
+    grid-template-columns: 1fr;
+  }
+  .btn-row {
+    justify-content: flex-start;
+  }
+  .container {
+    max-width: 1100px;
+  }
+}
+
+@media (max-width: 899px) {
+  .btn-row {
+    flex-direction: column;
+  }
+  .btn-row button {
+    width: 100%;
+  }
+  .panel-right .value {
+    font-size: 1.75rem;
+  }
+} 
+*/
+
+/* Desktop layout applied globally (user requested desktop-only focus).
+   This ensures the left column (header + form) and aside sit side-by-side
+   even if media queries are commented out. */
+.grid {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 32px;
+  flex-wrap: nowrap;
+}
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-right: 24px;
+  align-self: stretch;
+  min-height: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.left-column .panel-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.panel-right {
+  flex: 0 0 420px;
+  width: 420px;
+  padding-left: 24px;
+  align-self: stretch;
+  margin-right: 0;
+}
+.panel {
+  min-width: 0;
+}
+
+/* Adjust aside corner radii: top-left flush, larger bottom-left */
+.panel-right {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 40px;
+}
